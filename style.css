@@ -1,0 +1,293 @@
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS E FONTE (TIMES NEW ROMAN)
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Times New Roman', Times, serif; /* Fonte solicitada */
+    background-color: #f9fbf9;
+    color: #222222;
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s; /* Transição suave ao mudar de modo */
+}
+
+/* =========================================
+   2. VARIÁVEIS DE CORES E DEGRADÊS SUAVES
+   ========================================= */
+:root {
+    /* Degradê suave: Verde Escuro para Verde Claro */
+    --gradient-verde: linear-gradient(135deg, #1e4629 0%, #4caf50 100%);
+    --verde-escuro: #1e4629;
+    --verde-claro: #4caf50;
+    --fundo-card: #ffffff;
+    --texto-principal: #222222;
+    --texto-secundario: #555555;
+    --borda: #e2ece2;
+}
+
+/* =========================================
+   3. ESTILOS DO MODO ESCURO (ALTO CONTRASTE)
+   ========================================= */
+body.dark-mode {
+    background-color: #121212; /* Fundo escuro */
+    color: #ffffff;            /* Texto branco */
+    --texto-principal: #ffffff;
+    --texto-secundario: #bbbbbb;
+    --fundo-card: #1e1e1e;
+    --borda: #333333;
+}
+
+/* Ajuste do degradê no modo escuro para não agredir os olhos */
+body.dark-mode .title-slide,
+body.dark-mode #dark-mode-toggle,
+body.dark-mode .number-focus {
+    background: linear-gradient(135deg, #0d1f12 0%, #1e4629 100%);
+}
+
+body.dark-mode .slide-title,
+body.dark-mode .section-title-layout h2,
+body.dark-mode .tile-item h3, 
+body.dark-mode .tile h3,
+body.dark-mode .quote-layout blockquote {
+    color: var(--verde-claro);
+}
+
+/* =========================================
+   4. BOTÃO FLUTUANTE DA LUA (MODO ESCURO)
+   ========================================= */
+#dark-mode-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-verde); /* Degradê no botão */
+    color: white;
+    border-radius: 50%; /* Deixa redondo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.2s;
+}
+
+/* REMOVIDO EFEITO DE LEVANTAR (HOVER) - Apenas uma mudança sutil de opacidade */
+#dark-mode-toggle:hover {
+    opacity: 0.9; 
+}
+
+/* =========================================
+   5. ESTRUTURA VISUAL E LAYOUTS
+   ========================================= */
+.slide-container {
+    min-height: 80vh;
+    padding: 80px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid var(--borda);
+}
+
+/* Banner Inicial com o Degradê de Verde Solicitado */
+.title-slide {
+    background: var(--gradient-verde);
+    color: white;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.title-layout h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.title-layout .subtitle {
+    font-size: 1.8rem;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0.9;
+}
+
+/* Títulos das Seções */
+.slide-title {
+    font-size: 2.5rem;
+    color: var(--verde-escuro);
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--verde-claro);
+    padding-bottom: 10px;
+}
+
+.section-title-layout h2 {
+    font-size: 3rem;
+    color: var(--verde-escuro);
+    margin-bottom: 20px;
+}
+
+.section-title-layout p {
+    font-size: 1.5rem;
+    color: var(--texto-secundario);
+    max-width: 900px;
+}
+
+/* Cards de Conteúdo (Sustentabilidade/Práticas) */
+.two-column {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.tile-item, .tile {
+    background-color: var(--fundo-card);
+    padding: 30px;
+    border-radius: 8px;
+    border-left: 5px solid var(--verde-escuro);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    color: var(--texto-principal);
+    /* EFEITO HOVER DE LEVANTAR REMOVIDO DAQUI */
+}
+
+.tile-item h3, .tile h3 {
+    font-size: 1.8rem;
+    color: var(--verde-escuro);
+    margin-bottom: 15px;
+}
+
+.tile-item p, .tile p {
+    color: var(--texto-secundario);
+    font-size: 1.2rem;
+}
+
+/* Imagens */
+.image-wrapper img, .bleed-image-side, .image-tile img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Listas */
+.styled-list, .custom-bullets {
+    list-style: none;
+    font-size: 1.2rem;
+    color: var(--texto-principal);
+}
+
+.styled-list li, .custom-bullets li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.custom-bullets i {
+    color: var(--verde-claro);
+}
+
+/* Grids e Mosaicos */
+.tiled-content, .tiled-images-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.image-tile {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--texto-principal);
+}
+
+.image-tile img {
+    margin-bottom: 10px;
+}
+
+/* Seção de Citação */
+.quote-layout {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    border-top: 2px solid var(--verde-claro);
+    border-bottom: 2px solid var(--verde-claro);
+}
+
+.quote-layout blockquote {
+    font-size: 2.2rem;
+    font-style: italic;
+    color: var(--verde-escuro);
+    margin-bottom: 15px;
+}
+
+.quote-layout cite {
+    font-size: 1.2rem;
+    color: var(--texto-secundario);
+}
+
+/* Bloco de Números em Destaque */
+.highlight-numbers-layout {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.number-focus {
+    background: var(--gradient-verde); /* Degradê suave nos números */
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    min-width: 250px;
+}
+
+.number-focus .number {
+    font-size: 4.5rem;
+    font-weight: bold;
+}
+
+.number-focus .number-label {
+    font-size: 1.2rem;
+}
+
+/* Q&A / Caixa de Contato Final */
+.qa-layout {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-box {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    color: var(--texto-principal);
+}
+
+/* =========================================
+   6. RESPONSIVIDADE (TELAS MENORES E CELULARES)
+   ========================================= */
+@media (max-width: 768px) {
+    .two-column, .highlight-numbers-layout {
+        flex-direction: column;
+        text-align: center;
+    }
+    .title-layout h1 {
+        font-size: 2.5rem;
+    }
+    .title-layout .subtitle {
+        font-size: 1.3rem;
+    }
+    .slide-container {
+        padding: 40px 5%;
+    }
+}
